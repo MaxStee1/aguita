@@ -1,14 +1,13 @@
-import { useState } from 'react';
+import { useDatosGuardados } from './src/almacenamiento';
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native'; // NUEVO: Alert
 import { Campo } from './src/Campo';
 import { CampoHora } from './src/CampoHora';
-import { Perfil, PERFIL_INICIAL } from './src/tipos';
+import { Perfil } from './src/tipos';
 import { calcularMeta, crearOpciones, Opcion } from './src/calculo'; // NUEVO: Opcion
 import { programar, probar, desactivar } from './src/notificaciones'; // NUEVO
 
 export default function App() {
-  const [perfil, setPerfil] = useState<Perfil>(PERFIL_INICIAL);
-  const [elegida, setElegida] = useState<number | null>(null);
+  const { perfil, setPerfil, elegida, setElegida } = useDatosGuardados();
 
   const cambiar = (cambios: Partial<Perfil>) =>
     setPerfil((actual) => ({ ...actual, ...cambios }));
