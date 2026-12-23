@@ -26,3 +26,26 @@ export function calcularMeta(p: Perfil): Resultado {
   const meta = Math.min(max, Math.max(min, peso * 30));
   return { ok: true, meta: Math.round(meta / 50) * 50 };
 }
+
+export type Opcion = { cada: number; ml: number; horas: number[] };
+
+const aMinutos = (hhmm: string) => {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h * 60 + m;
+};
+
+export function crearOpciones(meta: number, p: Perfil): Opcion[] {
+  const inicio = aMinutos(p.despierta);
+  let fin = aMinutos(p.duerme);
+  if (fin <= inicio) fin += 1440; // se acuesta después de medianoche
+  fin -= 60;
+
+  return [60, 90, 120, 180]
+    .map((cada) => {
+      const horas: number[] = [];
+      for (let t = inicio; t <= fin; t += cada) horas.push(t % 1440);
+      const ml = Math.round(meta / horas.length / 10) * 10;
+      return { cada, ml, horas };
+    })
+    .filter((o) => o.horas.length > 0 && o.ml <= 500);
+}

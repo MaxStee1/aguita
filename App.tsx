@@ -3,15 +3,18 @@ import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-nat
 import { Campo } from './src/Campo';
 import { Perfil, PERFIL_INICIAL } from './src/tipos';
 import { CampoHora } from './src/CampoHora';
-import { calcularMeta } from './src/calculo';
+import { calcularMeta, crearOpciones } from './src/calculo';
 
 export default function App() {
   const [perfil, setPerfil] = useState<Perfil>(PERFIL_INICIAL);
+  const [elegida, setElegida] = useState<number | null>(null);
 
   const cambiar = (cambios: Partial<Perfil>) =>
     setPerfil((actual) => ({ ...actual, ...cambios }));
 
   const resultado = calcularMeta(perfil);
+
+  const opciones = resultado.ok ? crearOpciones(resultado.meta, perfil) : [];
   
   return (
     <ScrollView contentContainerStyle={s.pantalla} keyboardShouldPersistTaps="handled">
@@ -53,6 +56,17 @@ export default function App() {
       <Text style={s.texto}>
         {resultado.ok ? `Tu meta: ${resultado.meta} ml al día` : resultado.mensaje}
       </Text>
+      {opciones.map((o) => (
+        <Pressable key={o.cada}
+          style={[s.opcion, elegida === o.cada && s.elegido]}
+          onPress={() => setElegida(o.cada)}>
+          <Text style={s.texto}>Cada {o.cada} min: {o.ml} ml ({o.horas.length} avisos)</Text>
+        </Pressable>
+      ))}
+
+      {resultado.ok && opciones.length === 0 && (
+        <Text style={s.texto}>Revisa tus horarios: no alcanza para repartir la meta.</Text>
+      )}
     </ScrollView>
   );
 }
@@ -63,5 +77,6 @@ const s = StyleSheet.create({
   texto: { fontSize: 18, color: '#10333F' },
   fila: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   chip: { paddingVertical: 10, paddingHorizontal: 20, borderRadius: 20, borderWidth: 1, borderColor: '#7FB4C6' },
+  opcion: { padding: 16, borderRadius: 12, borderWidth: 2, borderColor: '#7FB4C6', backgroundColor: '#fff' },
   elegido: { backgroundColor: '#BDE6F2', borderColor: '#075A7A' },
 });
