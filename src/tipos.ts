@@ -6,6 +6,7 @@ export type Perfil = {
   duerme: string;
   limiteMedico: boolean;
   metaManual: string;
+  modo: 'fijo' | 'flexible';
 };
 
 export const PERFIL_INICIAL: Perfil = {
@@ -13,4 +14,5 @@ export const PERFIL_INICIAL: Perfil = {
   despierta: '07:00', duerme: '23:00',
   limiteMedico: false,
   metaManual: '',
+  modo: 'fijo',
 };

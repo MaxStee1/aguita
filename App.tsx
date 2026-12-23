@@ -12,8 +12,16 @@ export default function App() {
   const cambiar = (cambios: Partial<Perfil>) =>
     setPerfil((actual) => ({ ...actual, ...cambios }));
 
+  const cambiarModo = async (modo: Perfil['modo']) => {
+    if (modo === perfil.modo) return;
+    await desactivar(); // apaga los avisos del modo anterior
+    setElegida(null);
+    cambiar({ modo });
+  };
+
   const resultado = calcularMeta(perfil);
-  const opciones = resultado.ok ? crearOpciones(resultado.meta, perfil) : [];
+  const fijo = perfil.modo === 'fijo';
+  const opciones = resultado.ok && fijo ? crearOpciones(resultado.meta, perfil) : [];
 
   // NUEVO
   const sinPermiso = () =>
@@ -31,6 +39,15 @@ export default function App() {
       <Text style={s.titulo}>Agüita</Text>
 
       <View style={s.fila}>
+        {(['fijo', 'flexible'] as const).map((modo) => (
+          <Pressable key={modo} style={[s.chip, perfil.modo === modo && s.elegido]}
+            onPress={() => cambiarModo(modo)}>
+            <Text style={s.texto}>{modo === 'fijo' ? 'Horario fijo' : 'Flexible'}</Text>
+          </Pressable>
+        ))}
+      </View>
+
+      <View style={s.fila}>
         {(['F', 'M'] as const).map((sexo) => (
           <Pressable key={sexo} style={[s.chip, perfil.sexo === sexo && s.elegido]}
             onPress={() => cambiar({ sexo })}>
@@ -43,8 +60,10 @@ export default function App() {
         onChangeText={(v) => cambiar({ edad: v.replace(/\D/g, '') })} />
       <Campo etiqueta="Peso (kg)" value={perfil.peso} keyboardType="decimal-pad"
         onChangeText={(v) => cambiar({ peso: v.replace(/[^\d.,]/g, '') })} />
-      <CampoHora etiqueta="Me levanto" value={perfil.despierta}
-        onChange={(despierta) => cambiar({ despierta })} />
+      {perfil.modo === 'fijo' && (
+        <CampoHora etiqueta="Me levanto" value={perfil.despierta}
+          onChange={(despierta) => cambiar({ despierta })} />
+      )}
       <CampoHora etiqueta="Me acuesto" value={perfil.duerme}
         onChange={(duerme) => cambiar({ duerme })} />
 
@@ -72,9 +91,11 @@ export default function App() {
         </Pressable>
       ))}
 
-      {resultado.ok && opciones.length === 0 && (
+      {resultado.ok && fijo && opciones.length === 0 && (
         <Text style={s.texto}>Revisa tus horarios: no alcanza para repartir la meta.</Text>
       )}
+
+      {!fijo && <Text style={s.texto}>Pronto: botón "Me desperté".</Text>}
 
       {/* NUEVO: dos botones */}
       <Pressable style={s.opcion}
