@@ -5,10 +5,12 @@ export type Perfil = {
   despierta: string;
   duerme: string;
   limiteMedico: boolean;
+  metaManual: string;
 };
 
 export const PERFIL_INICIAL: Perfil = {
   sexo: 'F', edad: '', peso: '',
   despierta: '07:00', duerme: '23:00',
   limiteMedico: false,
+  metaManual: '',
 };

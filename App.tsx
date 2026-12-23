@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-nat
 import { Campo } from './src/Campo';
 import { Perfil, PERFIL_INICIAL } from './src/tipos';
 import { CampoHora } from './src/CampoHora';
+import { calcularMeta } from './src/calculo';
 
 export default function App() {
   const [perfil, setPerfil] = useState<Perfil>(PERFIL_INICIAL);
@@ -10,6 +11,8 @@ export default function App() {
   const cambiar = (cambios: Partial<Perfil>) =>
     setPerfil((actual) => ({ ...actual, ...cambios }));
 
+  const resultado = calcularMeta(perfil);
+  
   return (
     <ScrollView contentContainerStyle={s.pantalla} keyboardShouldPersistTaps="handled">
       <Text style={s.titulo}>Agüita</Text>
@@ -27,9 +30,9 @@ export default function App() {
       </View>
 
       <Campo etiqueta="Edad" value={perfil.edad} keyboardType="numeric"
-        onChangeText={(edad) => cambiar({ edad })} />
+        onChangeText={(v) => cambiar({ edad: v.replace(/\D/g, '') })} />
       <Campo etiqueta="Peso (kg)" value={perfil.peso} keyboardType="decimal-pad"
-        onChangeText={(peso) => cambiar({ peso })} />
+        onChangeText={(v) => cambiar({ peso: v.replace(/[^\d.,]/g, '') })} />
       <CampoHora etiqueta="Me levanto" value={perfil.despierta}
         onChange={(despierta) => cambiar({ despierta })} />
       <CampoHora etiqueta="Me acuesto" value={perfil.duerme}
@@ -42,6 +45,14 @@ export default function App() {
           Tengo líquidos limitados por un médico, enfermedad renal o cardíaca, o tomo diuréticos
         </Text>
       </View>
+      <Campo
+        etiqueta={perfil.limiteMedico ? 'Cantidad indicada por el médico (ml)' : 'Meta propia en ml (opcional)'}
+        value={perfil.metaManual} keyboardType="numeric"
+        onChangeText={(v) => cambiar({ metaManual: v.replace(/\D/g, '') })} />
+
+      <Text style={s.texto}>
+        {resultado.ok ? `Tu meta: ${resultado.meta} ml al día` : resultado.mensaje}
+      </Text>
     </ScrollView>
   );
 }
