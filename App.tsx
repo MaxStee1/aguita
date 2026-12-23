@@ -4,7 +4,7 @@ import { Campo } from './src/Campo';
 import { CampoHora } from './src/CampoHora';
 import { Perfil } from './src/tipos';
 import { calcularMeta, crearOpciones, Opcion } from './src/calculo'; // NUEVO: Opcion
-import { programar, programarHoy, probar, desactivar } from './src/notificaciones';
+import { programar, programarHoy, programarDespertar, probar, desactivar } from './src/notificaciones';
 
 export default function App() {
   const { perfil, setPerfil, elegida, setElegida } = useDatosGuardados();
@@ -17,6 +17,7 @@ export default function App() {
     await desactivar(); // apaga los avisos del modo anterior
     setElegida(null);
     cambiar({ modo });
+    if (modo === 'flexible') await programarDespertar(perfil.avisoDespertar, perfil.desperto);
   };
 
   const resultado = calcularMeta(perfil);
@@ -30,9 +31,11 @@ export default function App() {
     : [];
 
   const meDesperte = async () => {
+    const ahora = Date.now();
     await desactivar();
     setElegida(null);
-    cambiar({ desperto: Date.now() });
+    cambiar({ desperto: ahora });
+    await programarDespertar(perfil.avisoDespertar, ahora);
   };
 
   const sinPermiso = () =>
@@ -41,6 +44,7 @@ export default function App() {
   const activar = async (o: Opcion) => {
     const ok = fijo ? await programar(o) : await programarHoy(o, perfil.desperto);
     if (!ok) return sinPermiso();
+    if (!fijo) await programarDespertar(perfil.avisoDespertar, perfil.desperto);
     setElegida(o.cada);
     Alert.alert('Listo', fijo ? 'Recordatorios diarios activados.' : 'Recordatorios activados para hoy.');
   };;
@@ -77,6 +81,13 @@ export default function App() {
       )}
       <CampoHora etiqueta="Me acuesto" value={perfil.duerme}
         onChange={(duerme) => cambiar({ duerme })} />
+      {!fijo && (
+        <CampoHora etiqueta="Preguntarme si desperté a las" value={perfil.avisoDespertar}
+          onChange={async (avisoDespertar) => {
+            cambiar({ avisoDespertar });
+            await programarDespertar(avisoDespertar, perfil.desperto);
+          }} />
+      )}
 
       <View style={s.fila}>
         <Switch value={perfil.limiteMedico}

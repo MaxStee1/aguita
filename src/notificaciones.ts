@@ -83,3 +83,30 @@ export async function programarHoy(opcion: Opcion, desperto: number) {
   }
   return true;
 }
+
+export async function programarDespertar(hora: string, desperto: number) {
+  if (!(await prepararPermiso())) return false;
+  const [h, m] = hora.split(':').map(Number);
+  const yaDesperto = new Date(desperto).toDateString() === new Date().toDateString();
+
+  for (let d = 0; d < 14; d++) {
+    const identifier = `despertar-${d}`;
+    await Notifications.cancelScheduledNotificationAsync(identifier);
+
+    const cuando = new Date();
+    cuando.setDate(cuando.getDate() + d);
+    cuando.setHours(h, m, 0, 0);
+    if ((d === 0 && yaDesperto) || cuando.getTime() <= Date.now()) continue;
+
+    await Notifications.scheduleNotificationAsync({
+      identifier,
+      content: { title: '¿Ya despertaste? ☀️', body: 'Abre Agüita y toca "Me desperté"' },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: cuando,
+        channelId: CANAL,
+      },
+    });
+  }
+  return true;
+}

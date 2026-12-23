@@ -8,6 +8,7 @@ export type Perfil = {
   metaManual: string;
   modo: 'fijo' | 'flexible';
   desperto: number; // momento en que tocó "Me desperté"
+  avisoDespertar: string; // "HH:MM"
 };
 
 export const PERFIL_INICIAL: Perfil = {
@@ -17,4 +18,5 @@ export const PERFIL_INICIAL: Perfil = {
   metaManual: '',
   modo: 'fijo',
   desperto: 0,
+  avisoDespertar: '10:00',
 };
