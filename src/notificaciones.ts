@@ -57,3 +57,29 @@ export async function probar() {
 }
 
 export const desactivar = () => Notifications.cancelAllScheduledNotificationsAsync();
+
+export async function programarHoy(opcion: Opcion, desperto: number) {
+  if (!(await prepararPermiso())) return false;
+  await Notifications.cancelAllScheduledNotificationsAsync();
+
+  const inicio = new Date(desperto);
+  inicio.setSeconds(0, 0);
+  const primero = opcion.horas[0];
+
+  for (const t of opcion.horas) {
+    const pasados = (t - primero + 1440) % 1440; // minutos desde que despertó
+    let cuando = inicio.getTime() + pasados * 60000;
+    if (t === primero) cuando = Math.max(cuando, Date.now() + 5000);
+    if (cuando <= Date.now()) continue; // no programar horas que ya pasaron
+
+    await Notifications.scheduleNotificationAsync({
+      content: { title: 'Hora de tomar agua 💧', body: `Toma ${opcion.ml} ml` },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: cuando,
+        channelId: CANAL,
+      },
+    });
+  }
+  return true;
+}

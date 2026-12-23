@@ -4,7 +4,7 @@ import { Campo } from './src/Campo';
 import { CampoHora } from './src/CampoHora';
 import { Perfil } from './src/tipos';
 import { calcularMeta, crearOpciones, Opcion } from './src/calculo'; // NUEVO: Opcion
-import { programar, probar, desactivar } from './src/notificaciones'; // NUEVO
+import { programar, programarHoy, probar, desactivar } from './src/notificaciones';
 
 export default function App() {
   const { perfil, setPerfil, elegida, setElegida } = useDatosGuardados();
@@ -21,18 +21,29 @@ export default function App() {
 
   const resultado = calcularMeta(perfil);
   const fijo = perfil.modo === 'fijo';
-  const opciones = resultado.ok && fijo ? crearOpciones(resultado.meta, perfil) : [];
+  const diaActivo = Date.now() - perfil.desperto < 18 * 60 * 60 * 1000;
+  const horario = fijo
+    ? perfil
+    : { ...perfil, despierta: new Date(perfil.desperto).toTimeString().slice(0, 5) };
+  const opciones = resultado.ok && (fijo || diaActivo)
+    ? crearOpciones(resultado.meta, horario)
+    : [];
 
-  // NUEVO
+  const meDesperte = async () => {
+    await desactivar();
+    setElegida(null);
+    cambiar({ desperto: Date.now() });
+  };
+
   const sinPermiso = () =>
     Alert.alert('Falta el permiso', 'Activa las notificaciones en los ajustes.');
 
-  // NUEVO
   const activar = async (o: Opcion) => {
-    if (!(await programar(o))) return sinPermiso();
+    const ok = fijo ? await programar(o) : await programarHoy(o, perfil.desperto);
+    if (!ok) return sinPermiso();
     setElegida(o.cada);
-    Alert.alert('Listo', `${o.horas.length} recordatorios diarios activados.`);
-  };
+    Alert.alert('Listo', fijo ? 'Recordatorios diarios activados.' : 'Recordatorios activados para hoy.');
+  };;
 
   return (
     <ScrollView contentContainerStyle={s.pantalla} keyboardShouldPersistTaps="handled">
@@ -84,6 +95,16 @@ export default function App() {
         {resultado.ok ? `Tu meta: ${resultado.meta} ml al día` : resultado.mensaje}
       </Text>
 
+      {!fijo && (
+        <Pressable style={s.opcion} onPress={meDesperte}>
+          <Text style={s.texto}>
+            {diaActivo
+              ? `Día iniciado a las ${horario.despierta}. Tocar para reiniciar`
+              : '☀️ Me desperté'}
+          </Text>
+        </Pressable>
+      )}
+
       {opciones.map((o) => (
         <Pressable key={o.cada} style={[s.opcion, elegida === o.cada && s.elegido]}
           onPress={() => activar(o)}>{/* NUEVO: activar */}
@@ -91,13 +112,10 @@ export default function App() {
         </Pressable>
       ))}
 
-      {resultado.ok && fijo && opciones.length === 0 && (
+      {resultado.ok && (fijo || diaActivo) && opciones.length === 0 && (
         <Text style={s.texto}>Revisa tus horarios: no alcanza para repartir la meta.</Text>
       )}
 
-      {!fijo && <Text style={s.texto}>Pronto: botón "Me desperté".</Text>}
-
-      {/* NUEVO: dos botones */}
       <Pressable style={s.opcion}
         onPress={async () => { if (!(await probar())) sinPermiso(); }}>
         <Text style={s.texto}>Probar notificación</Text>

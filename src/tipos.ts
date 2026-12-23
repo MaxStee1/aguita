@@ -7,6 +7,7 @@ export type Perfil = {
   limiteMedico: boolean;
   metaManual: string;
   modo: 'fijo' | 'flexible';
+  desperto: number; // momento en que tocó "Me desperté"
 };
 
 export const PERFIL_INICIAL: Perfil = {
@@ -15,4 +16,5 @@ export const PERFIL_INICIAL: Perfil = {
   limiteMedico: false,
   metaManual: '',
   modo: 'fijo',
+  desperto: 0,
 };
