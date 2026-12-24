@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useDatosGuardados } from './src/almacenamiento';
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native'; // NUEVO: Alert
 import { Campo } from './src/Campo';
@@ -8,6 +9,21 @@ import { programar, programarHoy, programarDespertar, probar, desactivar } from 
 
 export default function App() {
   const { perfil, setPerfil, elegida, setElegida } = useDatosGuardados();
+
+  const [ocupado, setOcupado] = useState(false);
+
+  const ejecutar = async (tarea: () => Promise<void>) => {
+    if (ocupado) return;
+    setOcupado(true);
+    try {
+      await tarea();
+    } catch (e) {
+      console.warn(e);
+      Alert.alert('Algo falló', 'Inténtalo de nuevo.');
+    } finally {
+      setOcupado(false);
+    }
+  };
 
   const cambiar = (cambios: Partial<Perfil>) =>
     setPerfil((actual) => ({ ...actual, ...cambios }));
@@ -107,7 +123,7 @@ export default function App() {
       </Text>
 
       {!fijo && (
-        <Pressable style={s.opcion} onPress={meDesperte}>
+        <Pressable style={s.opcion} disabled={ocupado} onPress={() => ejecutar(meDesperte)}>
           <Text style={s.texto}>
             {diaActivo
               ? `Día iniciado a las ${horario.despierta}. Tocar para reiniciar`
@@ -117,20 +133,26 @@ export default function App() {
       )}
 
       {opciones.map((o) => (
-        <Pressable key={o.cada} style={[s.opcion, elegida === o.cada && s.elegido]}
-          onPress={() => activar(o)}>{/* NUEVO: activar */}
+        <Pressable key={o.cada} disabled={ocupado}
+          style={[s.opcion, elegida === o.cada && s.elegido]}
+          onPress={() => ejecutar(() => activar(o))}>
           <Text style={s.texto}>Cada {o.cada} min: {o.ml} ml ({o.horas.length} avisos)</Text>
         </Pressable>
       ))}
-
+      
       {resultado.ok && (fijo || diaActivo) && opciones.length === 0 && (
         <Text style={s.texto}>Revisa tus horarios: no alcanza para repartir la meta.</Text>
       )}
 
-      <Pressable style={s.opcion}
-        onPress={async () => { if (!(await probar())) sinPermiso(); }}>
+      <Pressable style={s.opcion} disabled={ocupado}
+        onPress={() => ejecutar(async () => {
+          if (!(await probar())) return sinPermiso();
+          Alert.alert('Prueba enviada', 'Llega en unos 5 segundos.');
+        })}>
         <Text style={s.texto}>Probar notificación</Text>
       </Pressable>
+      
+      
       <Pressable style={s.opcion}
         onPress={async () => { await desactivar(); setElegida(null); }}>
         <Text style={s.texto}>Desactivar recordatorios</Text>
