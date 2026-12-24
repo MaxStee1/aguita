@@ -6,12 +6,14 @@ import { CampoHora } from './src/CampoHora';
 import { Perfil } from './src/tipos';
 import { calcularMeta, crearOpciones, Opcion } from './src/calculo';
 import { programar, programarHoy, programarDespertar, probar, desactivar, usarTono } from './src/notificaciones';
-import { Progreso, tomadoHoy, sumarAgua } from './src/Progreso';
-import { useRespuestas } from './src/useRespuestas';
+import { Progreso } from './src/Progreso';
+import { useTomado, sumarAgua } from './src/agua';
+import { useRespuestas } from './src/respuestas';
 
 export default function App() {
   const { perfil, setPerfil, elegida, setElegida, cargado } = useDatosGuardados();
-  useRespuestas(cargado, perfil, setPerfil);
+  useRespuestas();
+  const tomado = useTomado();
   usarTono(perfil.tono);
   const [ocupado, setOcupado] = useState(false);
 
@@ -138,8 +140,8 @@ export default function App() {
       {resultado.ok && (() => {
         const ml = opciones.find((o) => o.cada === elegida)?.ml ?? 200;
         return (
-          <Progreso tomado={tomadoHoy(perfil)} meta={resultado.meta} ml={ml}
-            onTomar={() => setPerfil((p) => sumarAgua(p, ml))} />
+          <Progreso tomado={tomado} meta={resultado.meta} ml={ml}
+            onTomar={() =>  sumarAgua(ml)} />
         );
       })()}
 

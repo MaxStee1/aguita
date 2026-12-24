@@ -49,8 +49,8 @@ async function prepararPermiso() {
     console.warn('No se pudo crear el canal:', e);
   }
   await Notifications.setNotificationCategoryAsync('agua_acciones', [
-    { identifier: 'tome', buttonTitle: 'Ya tomé', options: { opensAppToForeground: true } },
-    { identifier: 'luego', buttonTitle: 'Más tarde', options: { opensAppToForeground: true } },
+    { identifier: 'tome', buttonTitle: 'Ya tomé', options: { opensAppToForeground: false } },
+    { identifier: 'luego', buttonTitle: 'Más tarde', options: { opensAppToForeground: false } },
   ]);
   const { granted } = await Notifications.requestPermissionsAsync();
   return granted;

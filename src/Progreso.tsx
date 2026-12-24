@@ -1,10 +1,4 @@
 import { Pressable, Text, View } from 'react-native';
-import { Perfil } from './tipos';
-
-const hoy = () => new Date().toDateString();
-export const tomadoHoy = (p: Perfil) => (p.fechaTomado === hoy() ? p.tomado : 0);
-export const sumarAgua = (p: Perfil, ml: number): Perfil =>
-  ({ ...p, tomado: tomadoHoy(p) + ml, fechaTomado: hoy() });
 
 type Props = { tomado: number; meta: number; ml: number; onTomar: () => void };
 
