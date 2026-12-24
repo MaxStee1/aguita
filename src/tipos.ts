@@ -10,6 +10,9 @@ export type Perfil = {
   desperto: number; // momento en que tocó "Me desperté"
   avisoDespertar: string; // "HH:MM"
   tono: string;
+  tomado: number;
+  fechaTomado: string;
+  ultimaRespuesta: string;
 };
 
 export const PERFIL_INICIAL: Perfil = {
@@ -21,4 +24,7 @@ export const PERFIL_INICIAL: Perfil = {
   desperto: 0,
   avisoDespertar: '10:00',
   tono: 'default',
+  tomado: 0, 
+  fechaTomado: '',
+  ultimaRespuesta: '',
 };

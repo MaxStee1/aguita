@@ -6,9 +6,12 @@ import { CampoHora } from './src/CampoHora';
 import { Perfil } from './src/tipos';
 import { calcularMeta, crearOpciones, Opcion } from './src/calculo';
 import { programar, programarHoy, programarDespertar, probar, desactivar, usarTono } from './src/notificaciones';
+import { Progreso, tomadoHoy, sumarAgua } from './src/Progreso';
+import { useRespuestas } from './src/useRespuestas';
 
 export default function App() {
-  const { perfil, setPerfil, elegida, setElegida } = useDatosGuardados();
+  const { perfil, setPerfil, elegida, setElegida, cargado } = useDatosGuardados();
+  useRespuestas(cargado, perfil, setPerfil);
   usarTono(perfil.tono);
   const [ocupado, setOcupado] = useState(false);
 
@@ -131,6 +134,14 @@ export default function App() {
           </Text>
         </Pressable>
       )}
+
+      {resultado.ok && (() => {
+        const ml = opciones.find((o) => o.cada === elegida)?.ml ?? 200;
+        return (
+          <Progreso tomado={tomadoHoy(perfil)} meta={resultado.meta} ml={ml}
+            onTomar={() => setPerfil((p) => sumarAgua(p, ml))} />
+        );
+      })()}
 
       {opciones.map((o) => (
         <Pressable key={o.cada} disabled={ocupado}

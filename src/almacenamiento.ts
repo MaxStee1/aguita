@@ -30,5 +30,5 @@ export function useDatosGuardados() {
       .catch((e) => console.warn('No se pudo guardar:', e));
   }, [perfil, elegida, cargado]);
 
-  return { perfil, setPerfil, elegida, setElegida };
+  return { perfil, setPerfil, elegida, setElegida, cargado };
 }

@@ -9,6 +9,28 @@ export function usarTono(tono: string) {
   SONIDO = tono === 'default' ? 'default' : `${tono}.wav`;
 }
 
+const contenido = (ml: number) => ({
+  title: 'Hora de tomar agua 💧',
+  body: `Toma ${ml} ml`,
+  categoryIdentifier: 'agua_acciones',
+  data: { ml },
+});
+
+export async function posponer(ml: number) {
+  try {
+    await Notifications.scheduleNotificationAsync({
+      content: contenido(ml),
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+        seconds: 15 * 60,
+        channelId: CANAL,
+      },
+    });
+  } catch (e) {
+    console.warn('No se pudo posponer:', e);
+  }
+}
+
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowBanner: true, shouldShowList: true,
@@ -26,6 +48,10 @@ async function prepararPermiso() {
   } catch (e) {
     console.warn('No se pudo crear el canal:', e);
   }
+  await Notifications.setNotificationCategoryAsync('agua_acciones', [
+    { identifier: 'tome', buttonTitle: 'Ya tomé', options: { opensAppToForeground: true } },
+    { identifier: 'luego', buttonTitle: 'Más tarde', options: { opensAppToForeground: true } },
+  ]);
   const { granted } = await Notifications.requestPermissionsAsync();
   return granted;
 }
@@ -36,7 +62,7 @@ export async function programar(opcion: Opcion) {
 
   for (const t of opcion.horas) {
     await Notifications.scheduleNotificationAsync({
-      content: { title: 'Hora de tomar agua 💧', body: `Toma ${opcion.ml} ml` },
+      content: contenido(opcion.ml),
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DAILY,
         hour: Math.floor(t / 60),
@@ -51,7 +77,7 @@ export async function programar(opcion: Opcion) {
 export async function probar() {
   if (!(await prepararPermiso())) return false;
   await Notifications.scheduleNotificationAsync({
-    content: { title: 'Prueba 💧', body: 'Así sonará tu recordatorio' },
+    content: contenido(200),
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds: 5,
@@ -78,7 +104,7 @@ export async function programarHoy(opcion: Opcion, desperto: number) {
     if (cuando <= Date.now()) continue; // no programar horas que ya pasaron
 
     await Notifications.scheduleNotificationAsync({
-      content: { title: 'Hora de tomar agua 💧', body: `Toma ${opcion.ml} ml` },
+      content: contenido(opcion.ml),
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,
         date: cuando,
