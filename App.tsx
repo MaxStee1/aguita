@@ -146,7 +146,7 @@ export default function App() {
 
       <Text style={s.texto}>Tono (luego vuelve a tocar tu opción)</Text>
         <View style={[s.fila, { flexWrap: 'wrap' }]}>
-          {['default', 'gota', 'campana'].map((tono) => (
+          {['default', 'ascensor', 'boton', 'burbuja', 'campana', 'moneda'].map((tono) => (
             <Pressable key={tono} style={[s.chip, perfil.tono === tono && s.elegido]}
               onPress={() => cambiar({ tono })}>
               <Text style={s.texto}>{tono === 'default' ? 'Normal' : tono}</Text>

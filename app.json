@@ -24,7 +24,13 @@
     },
     "plugins": [
       "@react-native-community/datetimepicker",
-      ["expo-notifications", { "sounds": ["./assets/sounds/gota.wav", "./assets/sounds/campana.wav"] }]
+      ["expo-notifications", { "sounds": [
+        "./assets/sounds/ascensor.wav",
+        "./assets/sounds/boton.wav",
+        "./assets/sounds/burbuja.wav",
+        "./assets/sounds/campana.wav",
+        "./assets/sounds/moneda.wav"
+      ] }]
     ],
     "extra": {
       "eas": {
