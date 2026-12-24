@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { useDatosGuardados } from './src/almacenamiento';
-import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native'; // NUEVO: Alert
+import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { Campo } from './src/Campo';
 import { CampoHora } from './src/CampoHora';
 import { Perfil } from './src/tipos';
-import { calcularMeta, crearOpciones, Opcion } from './src/calculo'; // NUEVO: Opcion
-import { programar, programarHoy, programarDespertar, probar, desactivar } from './src/notificaciones';
+import { calcularMeta, crearOpciones, Opcion } from './src/calculo';
+import { programar, programarHoy, programarDespertar, probar, desactivar, usarTono } from './src/notificaciones';
 
 export default function App() {
   const { perfil, setPerfil, elegida, setElegida } = useDatosGuardados();
-
+  usarTono(perfil.tono);
   const [ocupado, setOcupado] = useState(false);
 
   const ejecutar = async (tarea: () => Promise<void>) => {
@@ -143,6 +143,16 @@ export default function App() {
       {resultado.ok && (fijo || diaActivo) && opciones.length === 0 && (
         <Text style={s.texto}>Revisa tus horarios: no alcanza para repartir la meta.</Text>
       )}
+
+      <Text style={s.texto}>Tono (luego vuelve a tocar tu opción)</Text>
+        <View style={[s.fila, { flexWrap: 'wrap' }]}>
+          {['default', 'gota', 'campana'].map((tono) => (
+            <Pressable key={tono} style={[s.chip, perfil.tono === tono && s.elegido]}
+              onPress={() => cambiar({ tono })}>
+              <Text style={s.texto}>{tono === 'default' ? 'Normal' : tono}</Text>
+            </Pressable>
+          ))}
+        </View>
 
       <Pressable style={s.opcion} disabled={ocupado}
         onPress={() => ejecutar(async () => {

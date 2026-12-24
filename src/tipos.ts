@@ -9,6 +9,7 @@ export type Perfil = {
   modo: 'fijo' | 'flexible';
   desperto: number; // momento en que tocó "Me desperté"
   avisoDespertar: string; // "HH:MM"
+  tono: string;
 };
 
 export const PERFIL_INICIAL: Perfil = {
@@ -19,4 +20,5 @@ export const PERFIL_INICIAL: Perfil = {
   modo: 'fijo',
   desperto: 0,
   avisoDespertar: '10:00',
+  tono: 'default',
 };

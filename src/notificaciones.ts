@@ -1,7 +1,13 @@
 import * as Notifications from 'expo-notifications';
 import { Opcion } from './calculo';
 
-const CANAL = 'agua';
+let CANAL = 'agua';
+let SONIDO = 'default';
+
+export function usarTono(tono: string) {
+  CANAL = tono === 'default' ? 'agua' : `agua_${tono}`;
+  SONIDO = tono === 'default' ? 'default' : `${tono}.wav`;
+}
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -11,12 +17,11 @@ Notifications.setNotificationHandler({
 });
 
 async function prepararPermiso() {
-  // CAMBIO: si Expo Go no puede crear el canal, seguimos igual
   try {
     await Notifications.setNotificationChannelAsync(CANAL, {
-      name: 'Recordatorios de agua',
+      name: `Recordatorios de agua (${CANAL})`,
       importance: Notifications.AndroidImportance.HIGH,
-      sound: 'default',
+      sound: SONIDO,
     });
   } catch (e) {
     console.warn('No se pudo crear el canal:', e);
