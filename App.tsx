@@ -185,7 +185,7 @@ export default function App() {
 }
 
 const s = StyleSheet.create({
-  pantalla: { flexGrow: 1, padding: 24, paddingTop: 56, paddingBottom: 48, gap: 14, backgroundColor: '#F2FAFC' },
+  pantalla: { flexGrow: 1, padding: 24, paddingTop: 56, paddingBottom: 48, gap: 14, backgroundColor: '#EEF8FC' },
   titulo: { fontSize: 34, fontWeight: '800', color: '#075A7A' },
   texto: { fontSize: 18, color: '#10333F' },
   fila: { flexDirection: 'row', alignItems: 'center', gap: 12 },

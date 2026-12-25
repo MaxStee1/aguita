@@ -1,5 +1,6 @@
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { colores, radios } from './tema';
 
 type Props = {
   etiqueta: string;
@@ -37,6 +38,6 @@ export function CampoHora({ etiqueta, value, onChange }: Props) {
 const s = StyleSheet.create({
   caja: { gap: 4 },
   etiqueta: { fontSize: 18, color: '#10333F' },
-  boton: { borderWidth: 1, borderColor: '#7FB4C6', borderRadius: 8, padding: 12, backgroundColor: '#fff' },
+  boton: { borderWidth: 1, borderColor: colores.borde, borderRadius: radios.campo, padding: 12, backgroundColor: '#fff' },
   hora: { fontSize: 20, color: '#10333F' },
 });
