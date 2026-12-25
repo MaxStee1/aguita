@@ -15,7 +15,9 @@ export function Hoy({ app }: { app: Estado }) {
       )}
       {resultado.ok ? (
         <Progreso tomado={app.tomado} meta={resultado.meta} ml={app.ml}
-          onTomar={() => app.sumarAgua(app.ml)} />
+          onTomar={() => app.sumarAgua(app.ml)} 
+          onDeshacer={() => app.sumarAgua(-app.ml)}
+        />
       ) : (
         <Tarjeta><Text style={textos.normal}>{resultado.mensaje}</Text></Tarjeta>
       )}

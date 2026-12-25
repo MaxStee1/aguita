@@ -16,7 +16,8 @@ export function guardarAgua(cambios: { tomado?: number; ultima?: string }) {
   oyentes.forEach((avisar) => avisar());
 }
 
-export const sumarAgua = (ml: number) => guardarAgua({ tomado: leerAgua().tomado + ml });
+export const sumarAgua = (ml: number) =>
+  guardarAgua({ tomado: Math.max(0, leerAgua().tomado + ml) });
 
 export function useTomado() {
   const [tomado, setTomado] = useState<number>(() => leerAgua().tomado);
