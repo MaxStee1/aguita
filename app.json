@@ -4,7 +4,7 @@
     "slug": "aguita",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/aguita-icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
@@ -12,10 +12,9 @@
     "android": {
       "package": "com.maxstee1.aguita",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/aguita-foreground.png",
+        "monochromeImage": "./assets/aguita-mono.png",
+        "backgroundColor": "#0A7EA4"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -24,13 +23,17 @@
     },
     "plugins": [
       "@react-native-community/datetimepicker",
-      ["expo-notifications", { "sounds": [
-        "./assets/sounds/ascensor.wav",
-        "./assets/sounds/boton.wav",
-        "./assets/sounds/burbuja.wav",
-        "./assets/sounds/campana.wav",
-        "./assets/sounds/moneda.wav"
-      ] }]
+      ["expo-notifications", {
+        "icon": "./assets/aguita-notificacion.png",
+        "color": "#0A7EA4",
+        "sounds": [
+          "./assets/sounds/ascensor.wav",
+          "./assets/sounds/boton.wav",
+          "./assets/sounds/burbuja.wav",
+          "./assets/sounds/campana.wav",
+          "./assets/sounds/moneda.wav"
+        ]
+      }]
     ],
     "extra": {
       "eas": {
