@@ -9,6 +9,13 @@ export function usarTono(tono: string) {
   SONIDO = tono === 'default' ? 'default' : `${tono}.wav`;
 }
 
+async function limpiar() {
+  const todos = await Notifications.getAllScheduledNotificationsAsync();
+  await Promise.all(todos
+    .filter((n) => n.identifier !== 'posponer')
+    .map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)));
+}
+
 const contenido = (ml: number) => ({
   title: 'Hora de tomar agua 💧',
   body: `Toma ${ml} ml`,
@@ -19,6 +26,7 @@ const contenido = (ml: number) => ({
 export async function posponer(ml: number) {
   try {
     await Notifications.scheduleNotificationAsync({
+      identifier: 'posponer',
       content: contenido(ml),
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
@@ -58,7 +66,7 @@ async function prepararPermiso() {
 
 export async function programar(opcion: Opcion) {
   if (!(await prepararPermiso())) return false;
-  await Notifications.cancelAllScheduledNotificationsAsync();
+  await limpiar();;
 
   for (const t of opcion.horas) {
     await Notifications.scheduleNotificationAsync({
@@ -89,9 +97,9 @@ export async function probar() {
 
 export const desactivar = () => Notifications.cancelAllScheduledNotificationsAsync();
 
-export async function programarHoy(opcion: Opcion, desperto: number) {
+export async function programarHoy(opcion: Opcion, desperto: number, reabriendo = false) {
   if (!(await prepararPermiso())) return false;
-  await Notifications.cancelAllScheduledNotificationsAsync();
+  await limpiar();
 
   const inicio = new Date(desperto);
   inicio.setSeconds(0, 0);
@@ -100,7 +108,7 @@ export async function programarHoy(opcion: Opcion, desperto: number) {
   for (const t of opcion.horas) {
     const pasados = (t - primero + 1440) % 1440; // minutos desde que despertó
     let cuando = inicio.getTime() + pasados * 60000;
-    if (t === primero) cuando = Math.max(cuando, Date.now() + 5000);
+    if (t === primero && !reabriendo) cuando = Math.max(cuando, Date.now() + 5000);
     if (cuando <= Date.now()) continue; // no programar horas que ya pasaron
 
     await Notifications.scheduleNotificationAsync({

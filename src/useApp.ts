@@ -32,6 +32,18 @@ export function useApp() {
   const opciones = resultado.ok && (fijo || diaActivo) ? crearOpciones(resultado.meta, horario) : [];
   const opcion = opciones.find((o) => o.cada === elegida);
 
+  useEffect(() => {
+    if (!cargado) return;
+    const reprogramar = async () => {
+      if (opcion) {
+        if (fijo) await programar(opcion);
+        else await programarHoy(opcion, perfil.desperto, true);
+      }
+      if (!fijo && elegida !== -1) await programarDespertar(perfil.avisoDespertar, perfil.desperto);
+    };
+    reprogramar().catch(console.warn);
+  }, [cargado]);
+
   let proximo = '';
   if (opcion) {
     const ahora = new Date().getHours() * 60 + new Date().getMinutes();
@@ -84,7 +96,7 @@ export function useApp() {
     Alert.alert('Prueba enviada', 'Llega en unos 5 segundos.');
   });
 
-  const apagar = () => ejecutar(async () => { await desactivar(); setElegida(null); });
+  const apagar = () => ejecutar(async () => { await desactivar(); setElegida(-1); });
 
   return {
     perfil, cambiar, cargado, ocupado, fijo, diaActivo, horario, resultado, opciones, elegida,
