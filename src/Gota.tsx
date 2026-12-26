@@ -5,7 +5,7 @@ import { colores } from './tema';
 
 const FORMA = 'M50 4 C50 4 92 58 92 86 A42 42 0 0 1 8 86 C8 58 50 4 50 4 Z';
 
-export function Gota({ nivel }: { nivel: number }) { // nivel de 0 a 1
+export function Gota({ nivel, ancho = 180 }: { nivel: number; ancho?: number }) {
   const animado = useRef(new Animated.Value(0)).current;
   const [actual, setActual] = useState(0);
 
@@ -22,7 +22,7 @@ export function Gota({ nivel }: { nivel: number }) { // nivel de 0 a 1
   const agua = `M0 ${y} Q25 ${y - 5} 50 ${y} T100 ${y} V135 H0 Z`;
 
   return (
-    <Svg width={180} height={234} viewBox="0 0 100 130" style={{ alignSelf: 'center' }}>
+    <Svg width={ancho} height={ancho * 1.3} viewBox="0 0 100 130" style={{ alignSelf: 'center' }}>
       <Defs>
         <ClipPath id="gota"><Path d={FORMA} /></ClipPath>
       </Defs>

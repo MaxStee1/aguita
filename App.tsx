@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Hoy } from './src/pantallas/Hoy';
 import { Recordatorios } from './src/pantallas/Recordatorios';
 import { Perfil } from './src/pantallas/Perfil';
+import { Bienvenida } from './src/pantallas/Bienvenida';
 import { colores } from './src/tema';
 import { useApp } from './src/useApp';
 
@@ -21,6 +22,18 @@ export default function App() {
   }, [app.cargado]);
 
   if (!tab) return null;
+
+  if (!app.perfil.bienvenida) {
+    return (
+      <SafeAreaProvider>
+        <SafeAreaView style={s.base}>
+          <StatusBar style="dark" />
+          <Bienvenida app={app}
+            onTerminar={() => { app.cambiar({ bienvenida: true }); setTab('hoy'); }} />
+        </SafeAreaView>
+      </SafeAreaProvider>
+    );
+  }
 
   return (
     <SafeAreaProvider>

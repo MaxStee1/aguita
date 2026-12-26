@@ -13,6 +13,7 @@ export type Perfil = {
   tomado: number;
   fechaTomado: string;
   ultimaRespuesta: string;
+  bienvenida: boolean;
 };
 
 export const PERFIL_INICIAL: Perfil = {
@@ -27,4 +28,5 @@ export const PERFIL_INICIAL: Perfil = {
   tomado: 0, 
   fechaTomado: '',
   ultimaRespuesta: '',
+  bienvenida: false,
 };

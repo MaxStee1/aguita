@@ -1,6 +1,6 @@
 import { Switch, Text, View } from 'react-native';
 import { Campo } from '../Campo';
-import { Selector, Tarjeta, textos } from '../ui';
+import { Selector, Tarjeta, textos, Boton } from '../ui';
 import { Estado } from '../useApp';
 
 export function Perfil({ app }: { app: Estado }) {
@@ -31,6 +31,8 @@ export function Perfil({ app }: { app: Estado }) {
         </Text>
         <Text style={textos.suave}>Es una estimación y no reemplaza una indicación médica.</Text>
       </Tarjeta>
+      <Boton texto="Ver la bienvenida otra vez" secundario
+        onPress={() => cambiar({ bienvenida: false })} />
     </>
   );
 }
