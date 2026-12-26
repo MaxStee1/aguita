@@ -1,6 +1,6 @@
 import { Text } from 'react-native';
 import { CampoHora } from '../CampoHora';
-import { Boton, Selector, Tarjeta, textos, OpcionGrande } from '../ui';
+import { Boton, Selector, Tarjeta, textos, OpcionGrande, ConIcono } from '../ui';
 import { Estado } from '../useApp';
 
 const TONOS: [string, string][] = [
@@ -24,7 +24,7 @@ export function Recordatorios({ app }: { app: Estado }) {
   const { perfil, fijo, resultado } = app;
   return (
     <>
-      <Text style={textos.titulo}>Recordatorios ⏰</Text>
+      <ConIcono titulo icono="alarm" texto="Recordatorios" />
       <Tarjeta>
         <Selector valor={perfil.modo} onElegir={app.cambiarModo}
           opciones={[['fijo', 'Horario fijo'], ['flexible', 'Flexible']]} />

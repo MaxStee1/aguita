@@ -1,13 +1,13 @@
 import { Switch, Text, View } from 'react-native';
 import { Campo } from '../Campo';
-import { Selector, Tarjeta, textos, Boton } from '../ui';
+import { Selector, Tarjeta, textos, Boton, ConIcono } from '../ui';
 import { Estado } from '../useApp';
 
 export function Perfil({ app, onVerBienvenida }: { app: Estado; onVerBienvenida: () => void }) {
   const { perfil, cambiar, resultado } = app;
   return (
     <>
-      <Text style={textos.titulo}>Perfil 👤</Text>
+      <ConIcono titulo icono="person" texto="Perfil" />
       <Tarjeta>
         <Selector valor={perfil.sexo} onElegir={(sexo) => cambiar({ sexo })}
           opciones={[['F', 'Mujer'], ['M', 'Hombre']]} />

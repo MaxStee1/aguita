@@ -1,6 +1,6 @@
 import { Text } from 'react-native';
 import { Progreso } from '../Progreso';
-import { Boton, Tarjeta, textos } from '../ui';
+import { Boton, Tarjeta, textos, ConIcono } from '../ui';
 import { Estado } from '../useApp';
 import { Opciones } from './Recordatorios';
 
@@ -8,7 +8,7 @@ export function Hoy({ app }: { app: Estado }) {
   const { resultado, fijo, diaActivo } = app;
   return (
     <>
-      <Text style={textos.titulo}>Hoy 💧</Text>
+      <ConIcono titulo icono="water" texto="Hoy" />
       {!fijo && (
         <Boton onPress={app.meDesperte} disabled={app.ocupado} secundario={diaActivo}
           texto={diaActivo ? `Despertaste a las ${app.horario.despierta} · Reiniciar` : '☀️ Me desperté'} />
@@ -28,10 +28,10 @@ export function Hoy({ app }: { app: Estado }) {
         </Tarjeta>
       ) : (
         <Tarjeta>
-          <Text style={textos.normal}>
-            {resultado.ok && app.tomado >= resultado.meta ? '🎉 Por hoy no hay más avisos'
-              : app.proximo ? `⏰ Próximo aviso: ${app.proximo}` : 'No hay más avisos programados'}
-          </Text>
+          <ConIcono
+            icono={resultado.ok && app.tomado >= resultado.meta ? 'checkmark-circle' : 'alarm'}
+            texto={resultado.ok && app.tomado >= resultado.meta ? 'Por hoy no hay más avisos'
+              : app.proximo ? `Próximo aviso: ${app.proximo}` : 'No hay más avisos programados'} />
         </Tarjeta>
       )}
     </>

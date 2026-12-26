@@ -66,3 +66,13 @@ const s = StyleSheet.create({
   chip: { paddingVertical: 10, paddingHorizontal: 18, borderRadius: radios.boton, borderWidth: 2, borderColor: colores.borde },
   chipActivo: { backgroundColor: colores.claro, borderColor: colores.primario },
 });
+
+export function ConIcono({ icono, texto, titulo }:
+  { icono: ComponentProps<typeof Ionicons>['name']; texto: string; titulo?: boolean }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <Ionicons name={icono} size={titulo ? 32 : 22} color={colores.primario} />
+      <Text style={[titulo ? textos.titulo : textos.normal, { flexShrink: 1 }]}>{texto}</Text>
+    </View>
+  );
+}
