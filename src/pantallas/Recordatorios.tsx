@@ -1,6 +1,6 @@
 import { Text } from 'react-native';
 import { CampoHora } from '../CampoHora';
-import { Boton, Selector, Tarjeta, textos } from '../ui';
+import { Boton, Selector, Tarjeta, textos, OpcionGrande } from '../ui';
 import { Estado } from '../useApp';
 
 const TONOS: [string, string][] = [
@@ -12,8 +12,8 @@ export function Opciones({ app }: { app: Estado }) {
   return (
     <>
       {app.opciones.map((o) => (
-        <Boton key={o.cada} texto={`Cada ${o.cada} min · ${o.ml} ml`}
-          secundario={app.elegida !== o.cada} disabled={app.ocupado}
+        <OpcionGrande key={o.cada} icono="time" texto={`Cada ${o.cada} min · ${o.ml} ml`}
+          elegida={app.elegida === o.cada} disabled={app.ocupado}
           onPress={() => app.activar(o)} />
       ))}
     </>

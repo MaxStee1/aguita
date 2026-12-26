@@ -1,17 +1,22 @@
 import { useState } from 'react';
+import { Pressable } from 'react-native';
+import { Ionicons } from '@react-native-vector-icons/ionicons';
+import { colores } from '../tema';
 import { ScrollView, Text } from 'react-native';
 import { Campo } from '../Campo';
 import { CampoHora } from '../CampoHora';
 import { Gota } from '../Gota';
-import { Boton, Selector, textos } from '../ui';
+import { Boton, Selector, textos, OpcionGrande } from '../ui';
 import { Estado } from '../useApp';
 import { Opciones } from './Recordatorios';
+
 
 const TITULOS = ['Hola, soy Agüita 💧', '¿Cuál es tu sexo?', 'Cuéntame de ti',
   '¿Un médico limitó tus líquidos?', '¿Cómo son tus días?', '¡Tu meta está lista!'];
 const ULTIMO = TITULOS.length - 1;
 
-export function Bienvenida({ app, onTerminar }: { app: Estado; onTerminar: () => void }) {
+export function Bienvenida({ app, onTerminar, onCerrar }:
+  { app: Estado; onTerminar: () => void; onCerrar?: () => void }) {
   const [paso, setPaso] = useState(0);
   const [medico, setMedico] = useState<'si' | 'no' | ''>('');
   const { perfil, cambiar, resultado, fijo } = app;
@@ -24,6 +29,11 @@ export function Bienvenida({ app, onTerminar }: { app: Estado; onTerminar: () =>
   return (
     <ScrollView keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, gap: 16 }}>
+      {onCerrar && (
+        <Pressable onPress={onCerrar} accessibilityLabel="Cerrar" style={{ alignSelf: 'flex-end', padding: 8 }}>
+          <Ionicons name="close" size={32} color={colores.suave} />
+        </Pressable>
+      )}
       <Gota nivel={paso / ULTIMO} ancho={paso === 0 ? 180 : 100} />
       <Text style={[textos.titulo, { textAlign: 'center' }]}>{TITULOS[paso]}</Text>
 
@@ -34,8 +44,9 @@ export function Bienvenida({ app, onTerminar }: { app: Estado; onTerminar: () =>
       )}
 
       {paso === 1 && (['F', 'M'] as const).map((sexo) => (
-        <Boton key={sexo} texto={sexo === 'F' ? '👩 Mujer' : '👨 Hombre'}
-          secundario={perfil.sexo !== sexo} onPress={() => cambiar({ sexo })} />
+        <OpcionGrande key={sexo} icono={sexo === 'F' ? 'female' : 'male'}
+          texto={sexo === 'F' ? 'Mujer' : 'Hombre'}
+          elegida={perfil.sexo === sexo} onPress={() => cambiar({ sexo })} />
       ))}
 
       {paso === 2 && (

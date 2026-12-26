@@ -1,3 +1,5 @@
+import { ComponentProps } from 'react';
+import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colores, radios } from './tema';
@@ -13,6 +15,24 @@ export function Boton({ texto, onPress, disabled, secundario }: BotonProps) {
     <Pressable onPress={onPress} disabled={disabled}
       style={({ pressed }) => [s.boton, secundario && s.secundario, (pressed || disabled) && { opacity: 0.6 }]}>
       <Text style={[s.textoBoton, secundario && { color: colores.primario }]}>{texto}</Text>
+    </Pressable>
+  );
+}
+
+type OpcionProps = {
+  icono: ComponentProps<typeof Ionicons>['name'];
+  texto: string; elegida: boolean; onPress: () => void; disabled?: boolean;
+};
+
+export function OpcionGrande({ icono, texto, elegida, onPress, disabled }: OpcionProps) {
+  return (
+    <Pressable onPress={onPress} disabled={disabled}
+      style={[{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderWidth: 2,
+        borderRadius: radios.campo, borderColor: colores.borde, backgroundColor: colores.tarjeta },
+        elegida && { borderColor: colores.primario, backgroundColor: colores.claro }]}>
+      <Ionicons name={icono} size={28} color={colores.primario} />
+      <Text style={[textos.normal, { flex: 1 }]}>{texto}</Text>
+      <Ionicons name={elegida ? 'checkmark-circle' : 'ellipse-outline'} size={26} color={colores.primario} />
     </Pressable>
   );
 }

@@ -23,17 +23,22 @@
     },
     "plugins": [
       "@react-native-community/datetimepicker",
-      ["expo-notifications", {
-        "icon": "./assets/aguita-notificacion.png",
-        "color": "#0A7EA4",
-        "sounds": [
-          "./assets/sounds/ascensor.wav",
-          "./assets/sounds/boton.wav",
-          "./assets/sounds/burbuja.wav",
-          "./assets/sounds/campana.wav",
-          "./assets/sounds/moneda.wav"
-        ]
-      }]
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/aguita-notificacion.png",
+          "color": "#0A7EA4",
+          "sounds": [
+            "./assets/sounds/ascensor.wav",
+            "./assets/sounds/boton.wav",
+            "./assets/sounds/burbuja.wav",
+            "./assets/sounds/campana.wav",
+            "./assets/sounds/moneda.wav"
+          ]
+        }
+      ],
+      "@react-native-vector-icons/ionicons",
+      "expo-font"
     ],
     "extra": {
       "eas": {

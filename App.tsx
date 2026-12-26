@@ -8,13 +8,15 @@ import { Perfil } from './src/pantallas/Perfil';
 import { Bienvenida } from './src/pantallas/Bienvenida';
 import { colores } from './src/tema';
 import { useApp } from './src/useApp';
+import { Ionicons } from '@react-native-vector-icons/ionicons';
 
-const TABS = [['hoy', '💧', 'Hoy'], ['recordatorios', '⏰', 'Recordatorios'], ['perfil', '👤', 'Perfil']] as const;
+const TABS = [['hoy', 'water', 'Hoy'], ['recordatorios', 'alarm', 'Recordatorios'], ['perfil', 'person', 'Perfil']] as const;
 type Tab = (typeof TABS)[number][0];
 
 export default function App() {
   const app = useApp();
   const [tab, setTab] = useState<Tab | null>(null);
+  const [repasar, setRepasar] = useState(false);
 
   // Al abrir: si faltan datos, parte en Perfil
   useEffect(() => {
@@ -23,13 +25,14 @@ export default function App() {
 
   if (!tab) return null;
 
-  if (!app.perfil.bienvenida) {
+  if (!app.perfil.bienvenida || repasar) {
     return (
       <SafeAreaProvider>
         <SafeAreaView style={s.base}>
           <StatusBar style="dark" />
           <Bienvenida app={app}
-            onTerminar={() => { app.cambiar({ bienvenida: true }); setTab('hoy'); }} />
+            onCerrar={app.perfil.bienvenida ? () => setRepasar(false) : undefined}
+            onTerminar={() => { app.cambiar({ bienvenida: true }); setRepasar(false); setTab('hoy'); }} />
         </SafeAreaView>
       </SafeAreaProvider>
     );
@@ -42,12 +45,12 @@ export default function App() {
         <ScrollView key={tab} contentContainerStyle={s.contenido} keyboardShouldPersistTaps="handled">
           {tab === 'hoy' && <Hoy app={app} />}
           {tab === 'recordatorios' && <Recordatorios app={app} />}
-          {tab === 'perfil' && <Perfil app={app} />}
+          {tab === 'perfil' && <Perfil app={app} onVerBienvenida={() => setRepasar(true)} />}
         </ScrollView>
         <View style={s.barra}>
           {TABS.map(([id, icono, nombre]) => (
             <Pressable key={id} style={s.tab} onPress={() => setTab(id)}>
-              <Text style={[s.icono, tab !== id && { opacity: 0.4 }]}>{icono}</Text>
+              <Ionicons name={icono} size={26} color={tab === id ? colores.primario : colores.suave} />
               <Text style={[s.nombre, tab === id && s.activo]}>{nombre}</Text>
             </Pressable>
           ))}
