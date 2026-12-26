@@ -9,7 +9,7 @@ export function usarTono(tono: string) {
   SONIDO = tono === 'default' ? 'default' : `${tono}.wav`;
 }
 
-async function limpiar() {
+export async function limpiar() {
   const todos = await Notifications.getAllScheduledNotificationsAsync();
   await Promise.all(todos
     .filter((n) => n.identifier !== 'posponer')
@@ -60,8 +60,8 @@ async function prepararPermiso() {
     { identifier: 'tome', buttonTitle: 'Ya tomé', options: { opensAppToForeground: false } },
     { identifier: 'luego', buttonTitle: 'Más tarde', options: { opensAppToForeground: false } },
   ]);
-  const { granted } = await Notifications.requestPermissionsAsync();
-  return granted;
+  if ((await Notifications.getPermissionsAsync()).granted) return true;
+  return (await Notifications.requestPermissionsAsync()).granted;
 }
 
 export async function programar(opcion: Opcion) {
@@ -148,4 +148,21 @@ export async function programarDespertar(hora: string, desperto: number) {
     });
   }
   return true;
+}
+
+export async function programarDesdeManana(opcion: Opcion) {
+  if (!(await prepararPermiso())) return;
+  await limpiar();
+  await Notifications.cancelScheduledNotificationAsync('posponer');
+  for (let d = 1; d <= 7; d++) {
+    for (const t of opcion.horas) {
+      const cuando = new Date();
+      cuando.setDate(cuando.getDate() + d);
+      cuando.setHours(Math.floor(t / 60), t % 60, 0, 0);
+      await Notifications.scheduleNotificationAsync({
+        content: contenido(opcion.ml),
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: cuando, channelId: CANAL },
+      });
+    }
+  }
 }

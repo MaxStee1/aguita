@@ -4,8 +4,9 @@ import { useDatosGuardados } from './almacenamiento';
 import { calcularMeta, crearOpciones, Opcion } from './calculo';
 import { programar, programarHoy, programarDespertar, probar, desactivar, usarTono } from './notificaciones';
 import { useRespuestas } from './respuestas';
-import { sumarAgua, useTomado } from './agua';
+import { useTomado } from './agua';
 import { Perfil } from './tipos';
+import { registrar, sincronizar } from './meta';
 
 const dos = (n: number) => String(n).padStart(2, '0');
 const sinPermiso = () => Alert.alert('Falta el permiso', 'Activa las notificaciones en los ajustes.');
@@ -33,15 +34,7 @@ export function useApp() {
   const opcion = opciones.find((o) => o.cada === elegida);
 
   useEffect(() => {
-    if (!cargado) return;
-    const reprogramar = async () => {
-      if (opcion) {
-        if (fijo) await programar(opcion);
-        else await programarHoy(opcion, perfil.desperto, true);
-      }
-      if (!fijo && elegida !== -1) await programarDespertar(perfil.avisoDespertar, perfil.desperto);
-    };
-    reprogramar().catch(console.warn);
+    if (cargado) sincronizar().catch(console.warn);
   }, [cargado]);
 
   let proximo = '';
@@ -100,7 +93,7 @@ export function useApp() {
 
   return {
     perfil, cambiar, cargado, ocupado, fijo, diaActivo, horario, resultado, opciones, elegida,
-    ml: opcion?.ml ?? 200, proximo, tomado, sumarAgua,
+    ml: opcion?.ml ?? 200, proximo, tomado, sumarAgua: registrar,
     activar, meDesperte, cambiarModo, cambiarAviso, probarAviso, apagar,
   };
 }

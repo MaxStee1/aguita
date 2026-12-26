@@ -2,8 +2,9 @@ import { useEffect } from 'react';
 import * as Notifications from 'expo-notifications';
 import * as TaskManager from 'expo-task-manager';
 import Storage from 'expo-sqlite/kv-store';
-import { guardarAgua, leerAgua, sumarAgua } from './agua';
+import { guardarAgua, leerAgua } from './agua';
 import { posponer, usarTono } from './notificaciones';
+import { registrar } from './meta';
 
 async function procesar(respuesta: any) {
   const accion = respuesta?.actionIdentifier;
@@ -18,7 +19,7 @@ async function procesar(respuesta: any) {
   const ml = Number(datos.ml);
   if (!ml) return;
 
-  if (accion === 'tome') sumarAgua(ml);
+  if (accion === 'tome') await registrar(ml);
   else {
     const guardado = JSON.parse(Storage.getItemSync('datos') ?? '{}');
     usarTono(guardado.perfil?.tono ?? 'default');

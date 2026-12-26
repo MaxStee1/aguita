@@ -29,7 +29,8 @@ export function Hoy({ app }: { app: Estado }) {
       ) : (
         <Tarjeta>
           <Text style={textos.normal}>
-            {app.proximo ? `⏰ Próximo aviso: ${app.proximo}` : 'No hay más avisos programados'}
+            {resultado.ok && app.tomado >= resultado.meta ? '🎉 Por hoy no hay más avisos'
+              : app.proximo ? `⏰ Próximo aviso: ${app.proximo}` : 'No hay más avisos programados'}
           </Text>
         </Tarjeta>
       )}
