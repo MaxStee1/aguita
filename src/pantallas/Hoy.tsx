@@ -35,7 +35,7 @@ export function Hoy({ app }: { app: Estado }) {
               : app.proximo ? `Próximo aviso: ${app.proximo}` : 'No hay más avisos programados'} />
         </Tarjeta>
       )}
-      {app.horas.length > 0 && <LineaTiempo horas={app.horas} />}
+      {app.horas.length > 0 && <LineaTiempo horas={app.horas} ml={app.ml} onMarcar={app.sumarAgua} />}
     </>
   );
 }

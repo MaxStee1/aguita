@@ -35,10 +35,10 @@ export async function sincronizar() {
 }
 
 // Suma agua y reprograma solo si cambió el estado de la meta
-export async function registrar(ml: number) {
+export async function registrar(ml: number, t?: number) {
   const { perfil } = leerDatos();
   const antes = leerAgua().tomado;
   const r = calcularMeta(perfil);
-  sumarAgua(anotar(ml, r.ok ? r.meta : 0));
+  sumarAgua(anotar(ml, r.ok ? r.meta : 0, t));
   if (r.ok && (antes >= r.meta) !== (leerAgua().tomado >= r.meta)) await sincronizar();
 }
