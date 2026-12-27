@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { ComponentRef, useRef } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { claveDia, leerHistorial } from './historial';
@@ -37,7 +37,7 @@ export function calcularFilas(horas: number[]) {
 type Props = { horas: number[]; ml: number; onMarcar: (ml: number, t: number) => Promise<void> };
 
 export function LineaTiempo({ horas, ml, onMarcar }: Props) {
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const { filas, actual } = calcularFilas(horas);
   const atrasadas = filas.filter((f) => f.estado === 'atrasada');
   const hechas = filas.filter((f) => f.estado === 'tomada').length;
