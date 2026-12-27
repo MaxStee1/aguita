@@ -24,7 +24,7 @@ Agüita calcula una meta diaria, avisa durante el día y guarda el avance en el 
 ## Capturas
 | Bienvenida | Hoy | Semana | Recordatorios |
 |:-:|:-:|:-:|:-:|
-| <img src="docs/capturas/bienvenida.jpeg" width="180"> | <img src="docs/capturas/hoy.jpeg" width="180"> | <img src="docs/capturas/semana.jpeg" width="180"> | <img src="docs/capturas/recordatorios.jpeg" width="180"> |
+| <img src="docs/capturas/Bienvenida.jpeg" width="180"> | <img src="docs/capturas/Hoy.jpeg" width="180"> | <img src="docs/capturas/Semana.jpeg" width="180"> | <img src="docs/capturas/Recordatorios.jpeg" width="180"> |
 
 ## Funciones
 - **Meta personalizada** según peso y sexo, o indicada por un médico.
