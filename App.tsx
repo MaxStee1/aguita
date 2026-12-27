@@ -6,11 +6,13 @@ import { Hoy } from './src/pantallas/Hoy';
 import { Recordatorios } from './src/pantallas/Recordatorios';
 import { Perfil } from './src/pantallas/Perfil';
 import { Bienvenida } from './src/pantallas/Bienvenida';
+import { Semana } from './src/pantallas/Semana';
 import { colores } from './src/tema';
 import { useApp } from './src/useApp';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 
-const TABS = [['hoy', 'water', 'Hoy'], ['recordatorios', 'alarm', 'Recordatorios'], ['perfil', 'person', 'Perfil']] as const;
+const TABS = [['hoy', 'water', 'Hoy'], ['semana', 'stats-chart', 'Semana'],
+  ['recordatorios', 'alarm', 'Recordatorios'], ['perfil', 'person', 'Perfil']] as const;
 type Tab = (typeof TABS)[number][0];
 
 export default function App() {
@@ -44,6 +46,7 @@ export default function App() {
         <StatusBar style="dark" />
         <ScrollView key={tab} contentContainerStyle={s.contenido} keyboardShouldPersistTaps="handled">
           {tab === 'hoy' && <Hoy app={app} />}
+          {tab === 'semana' && <Semana />}
           {tab === 'recordatorios' && <Recordatorios app={app} />}
           {tab === 'perfil' && <Perfil app={app} onVerBienvenida={() => setRepasar(true)} />}
         </ScrollView>
