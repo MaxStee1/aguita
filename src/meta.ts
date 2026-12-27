@@ -3,6 +3,7 @@ import Storage from 'expo-sqlite/kv-store';
 import { leerAgua, sumarAgua } from './agua';
 import { calcularMeta, crearOpciones } from './calculo';
 import { limpiar, programar, programarHoy, programarDesdeManana, programarDespertar, usarTono } from './notificaciones';
+import { anotar } from './historial';
 
 const leerDatos = () => JSON.parse(Storage.getItemSync('datos') ?? '{}');
 
@@ -37,7 +38,7 @@ export async function sincronizar() {
 export async function registrar(ml: number) {
   const { perfil } = leerDatos();
   const antes = leerAgua().tomado;
-  sumarAgua(ml);
   const r = calcularMeta(perfil);
+  sumarAgua(anotar(ml, r.ok ? r.meta : 0));
   if (r.ok && (antes >= r.meta) !== (leerAgua().tomado >= r.meta)) await sincronizar();
 }

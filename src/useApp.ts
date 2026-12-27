@@ -95,6 +95,7 @@ export function useApp() {
     perfil, cambiar, cargado, ocupado, fijo, diaActivo, horario, resultado, opciones, elegida,
     ml: opcion?.ml ?? 200, proximo, tomado, sumarAgua: registrar,
     activar, meDesperte, cambiarModo, cambiarAviso, probarAviso, apagar,
+    horas: opcion?.horas ?? [],
   };
 }
 

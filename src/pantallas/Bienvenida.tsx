@@ -100,7 +100,7 @@ export function Bienvenida({ app, onTerminar, onCerrar }:
               <Opciones app={app} />
             </>
           )}
-          <Text style={textos.suave}>Si reinicias el teléfono, abre Agüita una vez.</Text>
+          <Text style={textos.suave}>Para que los avisos no fallen, en los ajustes del teléfono pon la batería de Agüita en "Sin restricciones".</Text>
         </>
       )}
 

@@ -3,6 +3,7 @@ import { Progreso } from '../Progreso';
 import { Boton, Tarjeta, textos, ConIcono } from '../ui';
 import { Estado } from '../useApp';
 import { Opciones } from './Recordatorios';
+import { LineaTiempo } from '../LineaTiempo';
 
 export function Hoy({ app }: { app: Estado }) {
   const { resultado, fijo, diaActivo } = app;
@@ -34,6 +35,7 @@ export function Hoy({ app }: { app: Estado }) {
               : app.proximo ? `Próximo aviso: ${app.proximo}` : 'No hay más avisos programados'} />
         </Tarjeta>
       )}
+      {app.horas.length > 0 && <LineaTiempo horas={app.horas} />}
     </>
   );
 }
