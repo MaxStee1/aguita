@@ -3,7 +3,7 @@ import { Progreso } from '../Progreso';
 import { Boton, Tarjeta, textos, ConIcono } from '../ui';
 import { Estado } from '../useApp';
 import { Opciones } from './Recordatorios';
-import { LineaTiempo } from '../LineaTiempo';
+import { LineaTiempo, calcularFilas } from '../LineaTiempo';
 
 export function Hoy({ app }: { app: Estado }) {
   const { resultado, fijo, diaActivo } = app;
@@ -16,6 +16,7 @@ export function Hoy({ app }: { app: Estado }) {
       )}
       {resultado.ok ? (
         <Progreso tomado={app.tomado} meta={resultado.meta} ml={app.ml}
+          yaTomo={calcularFilas(app.horas).actual?.estado === 'tomada'}
           onTomar={() => app.sumarAgua(app.ml)} 
           onDeshacer={() => app.sumarAgua(-app.ml)}
         />
